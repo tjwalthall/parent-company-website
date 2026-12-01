@@ -283,15 +283,28 @@ html:has(.ot-page) {
 }
 
 .ot-story {
-  background: var(--ot-paper);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #000;
+  color: var(--ot-paper);
+}
+
+.ot-story::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(0 0 0 / 82%), rgb(0 0 0 / 72%) 65%, rgb(0 0 0 / 20%));
+  content: "";
+}
+
+.ot-story .ot-backdrop img {
+  object-position: center 60%;
 }
 
 .ot-story-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
-  align-items: center;
-  gap: clamp(2rem, 6vw, 7rem);
-  padding-block: clamp(4rem, 7vw, 7rem);
+  min-height: clamp(44rem, 60vw, 60rem);
+  padding-block: clamp(4rem, 6vw, 7rem);
 }
 
 .ot-story h2 {
@@ -300,25 +313,7 @@ html:has(.ot-page) {
 }
 
 .ot-story-copy {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.ot-story-photo {
-  grid-column: 1;
-  grid-row: 1;
-  width: min(100%, 30rem);
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  margin: 0;
-}
-
-.ot-story-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 60%;
+  max-width: 40rem;
 }
 
 .ot-goal {
@@ -350,7 +345,7 @@ html:has(.ot-page) {
   width: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: conic-gradient(#4c6c38 calc(var(--goal-progress) * 62.4%), #cbd58b 0);
+  background: conic-gradient(#4c6c38 calc(var(--goal-progress) * 100%), #cbd58b 0);
 }
 
 .ot-ring-label {
@@ -365,7 +360,7 @@ html:has(.ot-page) {
 }
 
 .ot-ring-number {
-  font: 600 clamp(4.4rem, 10vw, 9rem)/1 ui-rounded, "SF Pro Rounded", var(--sans);
+  font: 600 clamp(3.7rem, 8.5vw, 7.5rem)/1 ui-rounded, "SF Pro Rounded", var(--sans);
   font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: -0.045em;
 }
@@ -449,7 +444,23 @@ html:has(.ot-page) {
 }
 
 .ot-pricing {
-  background: #eee7d4;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #233b49;
+  color: var(--ot-paper);
+}
+
+.ot-pricing::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(11 28 39 / 66%);
+  content: "";
+}
+
+.ot-pricing .ot-backdrop img {
+  object-position: center 55%;
 }
 
 .ot-pricing-inner {
@@ -470,7 +481,7 @@ html:has(.ot-page) {
   gap: clamp(1.5rem, 4vw, 4rem);
   margin: clamp(3rem, 6vw, 5rem) 0 0;
   padding-top: 1.6rem;
-  border-top: 1px solid #a9ad8d;
+  border-top: 1px solid rgb(245 241 231 / 45%);
 }
 
 .ot-price-timeline dt {
@@ -668,6 +679,22 @@ html:has(.ot-page) {
 }
 
 @media (max-width: 760px) {
+  .ot-story::before {
+    background: linear-gradient(180deg, #000 35%, rgb(0 0 0 / 92%) 50%, rgb(0 0 0 / 25%) 75%, rgb(0 0 0 / 10%));
+  }
+
+  .ot-story .ot-backdrop img {
+    top: auto;
+    height: auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%);
+    mask-image: linear-gradient(180deg, transparent, #000 40%);
+  }
+
+  .ot-story-inner {
+    min-height: auto;
+    padding-block: 4rem clamp(18rem, 66vw, 30rem);
+  }
+
   .ot-header {
     min-height: 3.65rem;
   }
@@ -694,17 +721,10 @@ html:has(.ot-page) {
 
   .ot-hero-inner,
   .ot-family-inner,
-  .ot-story-inner,
   .ot-goal-inner,
   .ot-privacy-inner,
   .ot-seasons-inner {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .ot-story-copy,
-  .ot-story-photo {
-    grid-column: auto;
-    grid-row: auto;
   }
 
   .ot-hero::before {

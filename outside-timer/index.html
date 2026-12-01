@@ -17,7 +17,7 @@
     <link rel="canonical" href="https://parentcompanyllc.com/outside-timer/">
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=6">
     <script src="script.js?v=2" defer></script>
     <title>Outside Timer — Track Your Family’s Outdoor Time</title>
   </head>
@@ -70,26 +70,11 @@
         </div>
       </section>
 
-      <section class="ot-goal" data-goal-scene data-section="yearly_goal" aria-labelledby="goal-title">
-        <div class="ot-goal-inner ot-container">
-          <div class="ot-copy">
-            <p class="ot-kicker">Your yearly goal</p>
-            <h2 id="goal-title">Customize your yearly goal.</h2>
-            <p>Set a yearly goal that fits your family, then see individual totals, your family average, and how everyone’s pacing.</p>
-          </div>
-          <figure class="ot-goal-example">
-            <div class="ot-ring" aria-hidden="true">
-              <div class="ot-ring-label">
-                <span class="ot-ring-number" data-goal-hours="624">624</span>
-                <span class="ot-ring-unit">of 1,000 hours</span>
-              </div>
-            </div>
-            <figcaption>Example yearly progress <span class="ot-sr-only">624 of 1,000 hours</span></figcaption>
-          </figure>
-        </div>
-      </section>
-
       <section class="ot-pricing" id="pricing" data-section="pricing" aria-labelledby="pricing-title">
+        <picture class="ot-backdrop">
+          <source media="(max-width: 760px)" srcset="../images/outside-timer/photo-pricing-mobile.webp">
+          <img src="../images/outside-timer/photo-pricing.webp" loading="lazy" decoding="async" alt="">
+        </picture>
         <div class="ot-pricing-inner ot-container">
           <div class="ot-copy">
             <p class="ot-kicker">One-time purchase · $4.99</p>
@@ -117,6 +102,39 @@
         </div>
       </section>
 
+      <section class="ot-goal" data-goal-scene data-section="yearly_goal" aria-labelledby="goal-title">
+        <div class="ot-goal-inner ot-container">
+          <div class="ot-copy">
+            <p class="ot-kicker">Your yearly goal</p>
+            <h2 id="goal-title">Customize your yearly goal.</h2>
+            <p>Set a yearly goal that fits your family, then see individual totals, your family average, and how everyone’s pacing.</p>
+          </div>
+          <figure class="ot-goal-example">
+            <div class="ot-ring" aria-hidden="true">
+              <div class="ot-ring-label">
+                <span class="ot-ring-number" data-goal-hours="1000">1,000</span>
+                <span class="ot-ring-unit">of 1,000 hours</span>
+              </div>
+            </div>
+            <figcaption>Example yearly progress <span class="ot-sr-only">1,000 of 1,000 hours</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="ot-story" id="why-we-made-it" data-section="our_story" aria-labelledby="story-title">
+        <picture class="ot-backdrop">
+          <source media="(max-width: 760px)" srcset="../images/outside-timer/photo-story-shoes-mobile.webp">
+          <img src="../images/outside-timer/photo-story-shoes.webp" loading="lazy" decoding="async" alt="">
+        </picture>
+        <div class="ot-story-inner ot-container">
+          <div class="ot-story-copy ot-copy">
+            <p class="ot-kicker">Why we made it</p>
+            <h2 id="story-title">We made Outside Timer because we needed it.</h2>
+            <p>Our family started tracking outdoor time two years ago. The apps we tried felt limited, cost more than we wanted to spend, or made it hard to track everyone at once. So we built the timer we wanted for our own family.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="ot-seasons" id="seasons" data-season-scene data-active-season="spring" data-section="seasons" aria-labelledby="seasons-title">
         <div class="ot-seasons-inner ot-container">
           <div class="ot-copy ot-seasons-copy">
@@ -136,19 +154,6 @@
             </div>
             <figcaption>Outside Timer in <span data-season-label>Spring</span></figcaption>
             <noscript><p>Four palettes follow spring, summer, autumn, and winter.</p></noscript>
-          </figure>
-        </div>
-      </section>
-
-      <section class="ot-story" id="why-we-made-it" data-section="our_story" aria-labelledby="story-title">
-        <div class="ot-story-inner ot-container">
-          <div class="ot-story-copy ot-copy">
-            <p class="ot-kicker">Why we made it</p>
-            <h2 id="story-title">We made Outside Timer because we needed it.</h2>
-            <p>Our family started tracking outdoor time two years ago. The apps we tried felt limited, cost more than we wanted to spend, or made it hard to track everyone at once. So we built the timer we wanted for our own family.</p>
-          </div>
-          <figure class="ot-story-photo">
-            <img src="../images/outside-timer/photo-story.webp" srcset="../images/outside-timer/photo-story-small.webp 480w, ../images/outside-timer/photo-story.webp 960w" sizes="(max-width: 760px) calc(100vw - 2.5rem), (max-width: 1200px) 42vw, 480px" width="960" height="1440" loading="lazy" decoding="async" alt="A hand holding Outside Timer outdoors at dusk, with the timer running at 57 minutes">
           </figure>
         </div>
       </section>
