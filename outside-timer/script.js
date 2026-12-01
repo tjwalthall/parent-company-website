@@ -24,8 +24,6 @@
   const seasonScene = document.querySelector('[data-season-scene]');
   const seasons = seasonScene ? [...seasonScene.querySelectorAll('[data-season]')] : [];
   const seasonLabel = seasonScene?.querySelector('[data-season-label]');
-  const record = startAnalytics();
-  const pendingDepths = [25, 50, 75, 100];
   let frame = null;
   let previousGoalProgress = -1;
   let previousSeason;
@@ -65,17 +63,6 @@
       const fraction = Math.min(1, Math.max(0, -top / travel));
       const index = Math.min(seasons.length - 1, Math.floor(fraction * seasons.length));
       activeSeason = seasons[index].dataset.season;
-    }
-
-    if (record && pendingDepths.length) {
-      const page = document.scrollingElement;
-      const scrollable = page.scrollHeight - page.clientHeight;
-      if (scrollable > 0 && page.scrollTop > 0) {
-        const depth = 100 * Math.min(1, (page.scrollTop + 2) / scrollable);
-        while (pendingDepths.length && depth >= pendingDepths[0]) {
-          record('scroll_depth', { depth: pendingDepths.shift() });
-        }
-      }
     }
 
     if (progress !== undefined && progress !== previousGoalProgress) {
@@ -136,100 +123,4 @@
     }
   }
 
-  function startAnalytics() {
-    const setting = document.body.dataset.analyticsEndpoint;
-    if (!setting || navigator.globalPrivacyControl === true) return null;
-
-    let endpoint;
-    try {
-      endpoint = new URL(setting, window.location.href);
-    } catch {
-      return null;
-    }
-    const local = endpoint.origin === window.location.origin
-      && ['localhost', '127.0.0.1', '[::1]'].includes(endpoint.hostname);
-    if ((endpoint.protocol !== 'https:' && !local) || endpoint.username || endpoint.password) return null;
-
-    const query = new URLSearchParams(window.location.search);
-    const campaign = {};
-    for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'utm_term']) {
-      const value = query.get(key)?.trim();
-      if (value && /^[\p{L}\p{N} ._+~:/-]{1,120}$/u.test(value) && !value.includes('://')) {
-        campaign[key] = value;
-      }
-    }
-
-    const referrer = document.referrer ? new URL(document.referrer).hostname : '';
-    const internal = referrer === window.location.hostname;
-    const traffic = Object.keys(campaign).length ? 'campaign' : internal ? 'internal' : referrer ? 'referral' : 'direct';
-    const ua = navigator.userAgent;
-    const device = /iPad|Tablet|Android(?!.*Mobile)/i.test(ua)
-      || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'tablet'
-      : /Mobile|iPhone|iPod/i.test(ua) ? 'mobile' : 'desktop';
-    const browser = [
-      ['edge', /Edg(?:A|iOS)?\//],
-      ['firefox', /(?:Firefox|FxiOS)\//],
-      ['chrome', /(?:Chrome|CriOS)\//],
-      ['safari', /Safari\//]
-    ].find(([, pattern]) => pattern.test(ua))?.[0] || 'other';
-
-    const context = {
-      path: window.location.pathname,
-      traffic,
-      referrer_host: internal ? '' : referrer,
-      campaign,
-      device,
-      browser
-    };
-
-    function send(event, details = {}) {
-      // A plain-text JSON payload can be sent without a cross-origin preflight.
-      window.fetch(endpoint.href, {
-        method: 'POST',
-        body: JSON.stringify({ event, ...context, ...details }),
-        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-        mode: 'no-cors',
-        credentials: 'omit',
-        referrerPolicy: 'no-referrer',
-        redirect: 'error',
-        keepalive: true
-      }).catch(() => {});
-    }
-
-    send('page_view');
-
-    if ('IntersectionObserver' in window) {
-      const visibleSections = new Set();
-      const sections = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visibleSections.add(entry.target);
-          else visibleSections.delete(entry.target);
-        }
-        recordVisibleSections();
-      }, { rootMargin: '-72px 0px' });
-      document.querySelectorAll('[data-section]').forEach((section) => sections.observe(section));
-      document.addEventListener('visibilitychange', recordVisibleSections);
-
-      function recordVisibleSections() {
-        if (document.hidden) return;
-        for (const section of visibleSections) {
-          send('section_view', { section: section.dataset.section });
-          sections.unobserve(section);
-        }
-        visibleSections.clear();
-      }
-    }
-
-    function recordStoreClick(event) {
-      const link = event.target.closest?.('a[data-app-store]');
-      if (link) send('app_store_click', { placement: link.dataset.appStore });
-    }
-
-    document.addEventListener('click', recordStoreClick);
-    document.addEventListener('auxclick', (event) => {
-      if (event.button === 1) recordStoreClick(event);
-    });
-
-    return send;
-  }
 })();

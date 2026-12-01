@@ -18,10 +18,11 @@
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="style.css?v=6">
-    <script src="script.js?v=2" defer></script>
+    <script src="script.js?v=3" defer></script>
     <title>Outside Timer — Track Your Family’s Outdoor Time</title>
+    <link rel="stylesheet" href="../analytics.css?v=1">
+    <script src="../analytics.js?v=1" defer></script>
   </head>
-  <!-- Set data-analytics-endpoint on body after configuring a collector for this site. -->
   <body class="ot-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header ot-header">
@@ -29,7 +30,7 @@
       <nav class="ot-nav" aria-label="Outside Timer navigation">
         <a href="#how-it-works">How it works</a>
         <a href="support/">Support</a>
-        <a href="https://apps.apple.com/us/app/outside-timer/id6806702680" target="_blank" rel="noopener" data-app-store="nav" aria-label="Download Outside Timer on the App Store, opens in a new tab"><span class="ot-store-prefix">Download on the</span> App Store <span aria-hidden="true">↗</span></a>
+        <a href="https://apps.apple.com/us/app/outside-timer/id6806702680" target="_blank" rel="noopener" data-app-store="nav" data-app-name="outside_timer" aria-label="Download Outside Timer on the App Store, opens in a new tab"><span class="ot-store-prefix">Download on the</span> App Store <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -211,7 +212,7 @@
           <p class="ot-kicker">Engineered for environments with trees.</p>
           <h2 id="finale-title">Start the timer.<br><em>Then forget about your phone.</em></h2>
           <p class="ot-finale-lede">We made an app for putting your phone down. Optimized for grass, trails, backyards, lakes, and places with poor Wi-Fi.</p>
-          <a class="ot-availability" href="https://apps.apple.com/us/app/outside-timer/id6806702680" target="_blank" rel="noopener" data-app-store="finale" aria-label="Download Outside Timer on the App Store, opens in a new tab">
+          <a class="ot-availability" href="https://apps.apple.com/us/app/outside-timer/id6806702680" target="_blank" rel="noopener" data-app-store="finale" data-app-name="outside_timer" aria-label="Download Outside Timer on the App Store, opens in a new tab">
             <img src="../images/outside-timer/app-icon.webp" width="56" height="56" loading="lazy" decoding="async" alt="">
             <div><strong>Outside Timer</strong><p>Download on the App Store <span aria-hidden="true">↗</span></p></div>
           </a>
@@ -223,7 +224,8 @@
       <div class="footer-mark" aria-hidden="true">PC</div>
       <div><p>Parent Company LLC<br>Austin, Texas</p></div>
       <nav class="footer-meta" aria-label="Footer">
-        <a href="privacy/">Privacy</a>
+        <a href="../privacy/website/">Website privacy</a>
+        <a href="privacy/">App privacy</a>
         <a href="support/">Support</a>
         <a href="../">Parent Company</a>
       </nav>
