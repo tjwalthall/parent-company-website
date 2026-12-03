@@ -18,7 +18,7 @@ This setup measures visits to `parentcompanyllc.com`, including Outside Timer an
 4. Under **Admin → Data collection and modification → Data collection**, keep Google signals disabled. The website separately denies all advertising consent categories. Review the property's data-sharing and product-link settings before enabling any advertising integration. Google's 2026 changes make advertising consent controls particularly relevant. [Google signals](https://support.google.com/analytics/answer/9445345?hl=en), [2026 data-control changes](https://support.google.com/analytics/answer/17016975)
 5. Review the property's **Data retention** setting and its **Reset user data on new activity** option. For a short retention window, use **2 months** and turn resetting on new activity off. Record the selected duration in the operational record below. The website's 180-day cookie setting controls browser storage. Google's user/event retention is a separate property setting, and aggregate reports can remain longer. [Google Analytics data retention](https://support.google.com/analytics/answer/7667196?hl=en)
 
-The shared script performs the initial GA4 configuration once per page. It lets Google record the page view and normal session/engagement events. Adding a second Google tag, a duplicate Analytics tag in Google Tag Manager, or a dashboard rule that recreates these events would inflate reporting.
+The shared script applies global privacy and page-view defaults before Google initializes. Automatic initial page views are disabled; the site sends exactly one explicit page_view with its sanitized address, title, referrer, and content group. Every explicit event carries those page fields. Google records normal session/engagement events. Adding a second Google tag, a duplicate Analytics tag in Google Tag Manager, or a dashboard rule that recreates these events would inflate reporting.
 
 ## Register useful report dimensions
 
@@ -46,7 +46,7 @@ All events require analytics permission and HTTPS on `parentcompanyllc.com` or `
 
 | Event | When it is sent | Additional parameters |
 | --- | --- | --- |
-| `page_view` | Google tag initializes after consent on a page | Sanitized page address and referrer, page title, `content_group` |
+| `page_view` | Sent once explicitly after consent and initialization, with automatic initial views disabled | Sanitized page address and referrer, page title, `content_group` |
 | `scroll_depth` | First crossing of each 25%, 50%, 75%, and 90% milestone per page | `percent_scrolled`, `scroll_percent` |
 | `section_view` | A named section remains meaningfully visible for at least one second while the page is focused, once per page | `section_name` |
 | `app_store_click` | A tagged App Store link is activated | `app_name`, `cta_placement`, sanitized `link_url` |
@@ -78,7 +78,7 @@ Before considering a deployment verified, check the following in a production br
 | --- | --- |
 | New browser state, no choice | Choice appears, with no Google tag or Analytics collection request |
 | Reject, then navigate or reload | No Google requests, rejection remains remembered |
-| Allow | Tag loads once, one initial page view is configured, expected custom events appear |
+| Allow | Tag loads once, one explicit initial page view is sent, expected custom events appear |
 | Reopen settings and reject | GA cookies are removed, page reloads, no new Google requests |
 | Global Privacy Control or Do Not Track | Analytics remains disabled, including with a previously saved Allow |
 | Campaign link with extra query/hash data | Only allowlisted validated UTMs appear in the sent page address |
@@ -94,4 +94,5 @@ For individual event parameters, add `?analytics_debug=1` to a production page U
 
 - Local verification completed December 1, 2026: 17 isolated consent/event checks passed, including consent expiry, cross-tab withdrawal, privacy signals, URL filtering, and click/scroll/section deduplication. All 16 content pages include one shared script; 212 local links/assets resolve. Desktop and phone consent/navigation checks passed. These checks verify local behavior and event configuration; delivery to the live Google property is pending publication.
 - Google dashboard configuration remains pending: turn Enhanced measurement off, register report dimensions, mark app_store_click as a key event, and record the selected server-side retention period.
-- Deployment and production-browser verification remain to be recorded after publication.
+- December 3, 2026: the published assets matched the local code. Google Tag Assistant confirmed production page views, section views, all four scroll milestones, and App Store clicks with nav/finale placement. Consent rejection, persistence, and withdrawal were verified on production. A real Google-hit test exposed an initial URL-filter ordering gap; corrected defaults now precede initialization, and explicit page views/events carry sanitized page fields. The corrected build passed 18 behavior checks and real-tag integration tests with one initial page view and an extra non-campaign test parameter removed while UTMs were retained. This correction is saved locally for publication; production recheck is pending that upload.
+- Google report configuration remains unverified without dashboard access: custom dimensions and the app_store_click key-event marker should be confirmed. No visit-to-purchase claim is made.

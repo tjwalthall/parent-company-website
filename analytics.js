@@ -21,6 +21,7 @@
   let started = false;
   let stopped = false;
   let cleanUpTracking = () => {};
+  let pageContext;
   let returnFocus;
 
   window[`ga-disable-${measurementID}`] = true;
@@ -112,7 +113,8 @@
   function send(event, details) {
     if (!started || stopped) return;
     if (!consentStillValid()) { stopAnalytics(); return; }
-    window.gtag('event', event, { send_to: measurementID, content_group: contentGroup, ...details });
+    // Event-scoped values take precedence over Google's automatic URL defaults.
+    window.gtag('event', event, { ...details, ...pageContext, send_to: measurementID });
   }
 
   function activateAnalytics() {
@@ -126,21 +128,30 @@
     // Basic consent mode: the Google library is requested only after permission.
     window.gtag('consent', 'default', { analytics_storage: 'denied', ...advertisingConsent });
     window.gtag('consent', 'update', { analytics_storage: 'granted', ...advertisingConsent });
-    window.gtag('js', new Date());
-    window.gtag('set', 'url_passthrough', false);
-    window.gtag('config', measurementID, {
-      send_page_view: true,
+    pageContext = {
       page_location: sanitizedLocation(),
       page_referrer: sanitizedReferrer(),
+      page_title: document.title,
       content_group: contentGroup,
+      ...(new URLSearchParams(location.search).get('analytics_debug') === '1' ? { debug_mode: true } : {})
+    };
+    const settings = {
+      ...pageContext,
+      send_page_view: false,
+      url_passthrough: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       ads_data_redaction: true,
       cookie_expires: lifetime / 1000,
       cookie_update: false,
-      cookie_flags: 'SameSite=Lax;Secure',
-      ...(new URLSearchParams(location.search).get('analytics_debug') === '1' ? { debug_mode: true } : {})
-    });
+      cookie_flags: 'SameSite=Lax;Secure'
+    };
+    // Apply privacy and page-view defaults before Google initializes.
+    window.gtag('set', settings);
+    window.gtag('js', new Date());
+    window.gtag('config', measurementID, settings);
+    // One explicit page view lets the initial hit use the same URL filter as clicks.
+    send('page_view', {});
 
     const library = document.createElement('script');
     library.id = 'pc-ga4-tag';
